@@ -1,0 +1,115 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\psi$ be a unit vector in $\\mathbb{C}^2\\otimes\\mathbb{C}^2$ and let $\\rho=\\psi\\psi^\\dagger$.",
+      "id": "pure-input",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ ψ : ZuppardoQubitPair → ℂ, (∑ i, Complex.normSq (ψ i)) = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\psi$ be a unit vector in $\\mathbb{C}^2\\otimes\\mathbb{C}^2$ and let $\\rho=\\psi\\psi^\\dagger$. For any orthonormal basis $B=(u_j)_{j=0}^3$ of this space, put $P_j=u_j u_j^\\dagger$. The non-selective projective measurement in $B$ gives the state",
+      "id": "rank-one-projectors",
+      "lean_fragment": "abbrev ZuppardoQubitPair := Fin 2 × Fin 2\nabbrev ZuppardoTwoQubitMatrix := Matrix ZuppardoQubitPair ZuppardoQubitPair ℂ\n\n/-- The pure state density matrix associated with the amplitudes of a unit vector. -/\nnoncomputable def zuppardoPureDensity (ψ : ZuppardoQubitPair → ℂ) :\n    ZuppardoTwoQubitMatrix :=\n  vecMulVec ψ (star ψ)\n\n/-- The post-measurement density matrix when the columns of U are the measurement basis. -/\nnoncomputable def zuppardoMeasured (U ρ : ZuppardoTwoQubitMatrix) :\n    ZuppardoTwoQubitMatrix :=\n  ∑ j, ((Uᴴ * ρ * U) j j) •\n    vecMulVec (fun i => U i j) (star (fun i => U i j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nD_B(\\rho)=\\sum_{j=0}^3 P_j\\rho P_j.\n$$",
+      "id": "unread-measurement",
+      "lean_fragment": "noncomputable def zuppardoMeasured (U ρ : ZuppardoTwoQubitMatrix) :\n    ZuppardoTwoQubitMatrix :=\n  ∑ j, ((Uᴴ * ρ * U) j j) •\n    vecMulVec (fun i => U i j) (star (fun i => U i j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a density matrix $\\sigma$, write $N(\\sigma)=(\\|\\sigma^{\\Gamma_2}\\|_1-1)/2$, where $\\Gamma_2$ is partial transpose on the second qubit and $\\|\\cdot\\|_1$ is the trace norm.",
+      "id": "negativity",
+      "lean_fragment": "/-- Transposition on the second qubit. -/\ndef zuppardoPartialTranspose (ρ : ZuppardoTwoQubitMatrix) : ZuppardoTwoQubitMatrix :=\n  fun p q => ρ (p.1, q.2) (q.1, p.2)\n\n/-- The trace norm, given by the trace of the positive square root of Aᴴ A. -/\nnoncomputable def zuppardoTraceNorm {m n R : Type*} [Fintype m] [Fintype n] [RCLike R]\n    (A : Matrix m n R) : ℝ :=\n  RCLike.re (CFC.sqrt (Aᴴ * A)).trace\n\n/-- Negativity of a two-qubit density matrix. -/\nnoncomputable def zuppardoNegativity (ρ : ZuppardoTwoQubitMatrix) : ℝ :=\n  (zuppardoTraceNorm (zuppardoPartialTranspose ρ) - 1) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The maximum is over all orthonormal bases of the joint space. The assertion requires an upper bound for every basis",
+      "id": "global-upper-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ ψ : ZuppardoQubitPair → ℂ, (∑ i, Complex.normSq (ψ i)) = 1 →\n    (∀ U ∈ unitaryGroup ZuppardoQubitPair ℂ,\n      zuppardoNegativity (zuppardoMeasured U (zuppardoPureDensity ψ)) ≤\n        zuppardoNegativity (zuppardoPureDensity ψ) / 2 + 1 / 4) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "equality for at least one basis for each input.",
+      "id": "attainment",
+      "lean_fragment": "    (∃ U ∈ unitaryGroup ZuppardoQubitPair ℂ,\n      zuppardoNegativity (zuppardoMeasured U (zuppardoPureDensity ψ)) =\n        zuppardoNegativity (zuppardoPureDensity ψ) / 2 + 1 / 4)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, the largest attainable gain $N(D_B(\\rho))-N(\\rho)$ is $\\frac14-\\frac{N(\\rho)}{2}$, the value in Eq. (33).",
+      "id": "gain-value",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ ψ : ZuppardoQubitPair → ℂ, (∑ i, Complex.normSq (ψ i)) = 1 →\n    (∀ U ∈ unitaryGroup ZuppardoQubitPair ℂ,\n      zuppardoNegativity (zuppardoMeasured U (zuppardoPureDensity ψ)) ≤\n        zuppardoNegativity (zuppardoPureDensity ψ) / 2 + 1 / 4) ∧\n    (∃ U ∈ unitaryGroup ZuppardoQubitPair ℂ,\n      zuppardoNegativity (zuppardoMeasured U (zuppardoPureDensity ψ)) =\n        zuppardoNegativity (zuppardoPureDensity ψ) / 2 + 1 / 4)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-745a37cf149242ead6dbf8f66ef0fabbb803be8e",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the numerical optimum as a universal upper bound on output negativity and an attaining basis for every input.",
+      "credit": "Zuppardo, Ganardi, Miller, Bandyopadhyay and Paterek derived Eq. (33) for the basis family (28) and reported numerical evidence for global optimality. The fixed TrureTuring declaration supplies the full proof.",
+      "motivation": "An unread projective measurement can create entanglement. This question asks for the largest negativity gain for each pure two-qubit input.",
+      "statement": "Let $\\psi$ be a unit vector in $\\mathbb{C}^2\\otimes\\mathbb{C}^2$ and let $\\rho=\\psi\\psi^\\dagger$. For any orthonormal basis $B=(u_j)_{j=0}^3$ of this space, put $P_j=u_j u_j^\\dagger$. The non-selective projective measurement in $B$ gives the state\n$$\nD_B(\\rho)=\\sum_{j=0}^3 P_j\\rho P_j.\n$$\nFor a density matrix $\\sigma$, write $N(\\sigma)=(\\|\\sigma^{\\Gamma_2}\\|_1-1)/2$, where $\\Gamma_2$ is partial transpose on the second qubit and $\\|\\cdot\\|_1$ is the trace norm.\n\nDoes every such $\\psi$ satisfy\n$$\n\\max_B N(D_B(\\rho))=\\frac{N(\\rho)}{2}+\\frac14\\,?\n$$\nThe maximum is over all orthonormal bases of the joint space. The assertion requires an upper bound for every basis and equality for at least one basis for each input. Equivalently, the largest attainable gain $N(D_B(\\rho))-N(\\rho)$ is $\\frac14-\\frac{N(\\rho)}{2}$, the value in Eq. (33).",
+      "title": "Global optimality of two-qubit negativity gain under non-selective measurement"
+    },
+    "zh": {
+      "contribution": "形式化给出每个归一化输入在所有全局测量基下的上界，并要求对该输入至少有一个测量基取等。",
+      "credit": "Zuppardo、Ganardi、Miller、Bandyopadhyay 和 Paterek 在式 (28) 的基族中推得式 (33)，并给出全局最优性的数值证据。固定版本的 TrureTuring 声明确立全称上界和可达性。",
+      "motivation": "非选择性全局投影测量可以增加纠缠。问题要求确定测量对每个两量子比特纯态最多能增加多少负性。",
+      "statement": "设 $\\psi$ 为 $\\mathbb{C}^2\\otimes\\mathbb{C}^2$ 中的单位向量，令 $\\rho=\\psi\\psi^\\dagger$。对该空间的任意标准正交基 $B=(u_j)_{j=0}^3$，令 $P_j=u_j u_j^\\dagger$。在基 $B$ 下进行非选择性投影测量，所得状态为\n$$\nD_B(\\rho)=\\sum_{j=0}^3 P_j\\rho P_j.\n$$\n对密度矩阵 $\\sigma$，记其负性为 $N(\\sigma)=(\\|\\sigma^{\\Gamma_2}\\|_1-1)/2$，其中 $\\Gamma_2$ 表示对第二个量子比特取部分转置，$\\|\\cdot\\|_1$ 为迹范数。\n\n是否对每个这样的 $\\psi$ 都有\n$$\n\\max_B N(D_B(\\rho))=\\frac{N(\\rho)}{2}+\\frac14\\,?\n$$\n极大值在联合空间的所有标准正交基上取。命题要求对每个基成立该上界，并且对每个输入态至少存在一个基能达到上界。等价地，可达到的最大增益 $N(D_B(\\rho))-N(\\rho)$ 为式 (33) 的 $\\frac14-\\frac{N(\\rho)}{2}$。",
+      "title": "两量子比特非选择性测量的负性增益全局最优性"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-180156-F079-ZuppardoTwoQubitNegativityGainOptimum",
+  "review_scope": {
+    "boundary_cases": "The unit-vector premise includes the product and maximally entangled endpoints, whose input negativities are zero and one half.",
+    "correspondence": {
+      "conclusion": "For each input the universal conjunct bounds output negativity and the existential conjunct realizes the same bound. The gain follows by subtracting input negativity.",
+      "correspondence": "Unitary columns give orthonormal bases, the diagonal of UᴴρU gives the Born weights, and the partial transpose and trace norm implement the source negativity.",
+      "definitions": "Eq. (1) defines the unread measurement by a projection sum. The formula before Eq. (10) defines negativity via the partial-transpose trace norm. The Lean definitions implement these on the product index type.",
+      "hypotheses": "The input is a normalized pure two-qubit state and the measurement is a complete rank-one projective measurement in a joint orthonormal basis.",
+      "reviewer": "site-review-LRvEyWOy6L7MjzB9N1jAiWBoTj7pD2i61ngrYbQRQlU",
+      "scope": "The proposition concerns global optimality for pure two-qubit inputs. The separate mixed-state gain and higher-dimensional maximally entangled basis questions have different domains.",
+      "source_statement": "Section I.E on page 5 of arXiv:1806.05465v1 gives Eq. (33) and asks whether the value derived for the basis family (28) is globally optimal. Section IV reiterates the numerical evidence."
+    },
+    "dependencies": "The target imports Mathlib for matrix order and square roots and for the unitary group. The candidate proof applies the fixed TrureTuring result to the matching definitions.",
+    "domains": "The matrices and vectors are over the complex numbers, with product indices Fin 2 × Fin 2 giving four joint coordinates.",
+    "nonvacuity": "The coordinate unit vector at (0,0) and the identity matrix are an admissible input and measurement. Optimal attainment is its own proof obligation for each input.",
+    "preparer": "site-publication-745a37cf149242ead6dbf8f66ef0fabbb803be8e",
+    "reviewer": "site-review-LRvEyWOy6L7MjzB9N1jAiWBoTj7pD2i61ngrYbQRQlU",
+    "source_sha256": "4205174ef9998a3b813994a4ebc1e7a5529076d666062e945300ae9dc8546db7",
+    "target_digest": "bfd5d2a7a6a4034ef6652b2e4cca9befdedff9c1d18cfaf0ff77753cf271da6b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Margherita Zuppardo",
+      "Ray Ganardi",
+      "Marek Miller",
+      "Somshubhro Bandyopadhyay",
+      "Tomasz Paterek"
+    ],
+    "locator": "arXiv:1806.05465v1, Section I.E, “Two qubits”, printed and PDF p. 5. Eq. (33) gives the candidate gain for the bases in Eq. (28). The paragraph beginning “Finally, we address the issue whether results just presented are globally optimal” asks about arbitrary measurement bases.",
+    "path": "README.md",
+    "prior_credit": "The authors derived Eq. (33) within the basis family (28) and reported numerical evidence for global optimality. The fixed TrureTuring declaration D5.S3.Quantum.Entanglement.NonselectiveNegativityGainOptimum.result proves the upper bound and its attainment for every pure two-qubit input.",
+    "revision": "745a37cf149242ead6dbf8f66ef0fabbb803be8e",
+    "sha256": "4205174ef9998a3b813994a4ebc1e7a5529076d666062e945300ae9dc8546db7"
+  },
+  "source_digest": "4205174ef9998a3b813994a4ebc1e7a5529076d666062e945300ae9dc8546db7",
+  "sources": {
+    "README.md": {
+      "sha256": "4205174ef9998a3b813994a4ebc1e7a5529076d666062e945300ae9dc8546db7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Matrix.Order\nimport Mathlib.LinearAlgebra.UnitaryGroup\n\nopen Matrix\nopen scoped BigOperators ComplexOrder MatrixOrder\n\nabbrev ZuppardoQubitPair := Fin 2 × Fin 2\nabbrev ZuppardoTwoQubitMatrix := Matrix ZuppardoQubitPair ZuppardoQubitPair ℂ\n\n/-- The pure state density matrix associated with the amplitudes of a unit vector. -/\nnoncomputable def zuppardoPureDensity (ψ : ZuppardoQubitPair → ℂ) :\n    ZuppardoTwoQubitMatrix :=\n  vecMulVec ψ (star ψ)\n\n/-- The post-measurement density matrix when the columns of U are the measurement basis. -/\nnoncomputable def zuppardoMeasured (U ρ : ZuppardoTwoQubitMatrix) :\n    ZuppardoTwoQubitMatrix :=\n  ∑ j, ((Uᴴ * ρ * U) j j) •\n    vecMulVec (fun i => U i j) (star (fun i => U i j))\n\n/-- Transposition on the second qubit. -/\ndef zuppardoPartialTranspose (ρ : ZuppardoTwoQubitMatrix) : ZuppardoTwoQubitMatrix :=\n  fun p q => ρ (p.1, q.2) (q.1, p.2)\n\n/-- The trace norm, given by the trace of the positive square root of Aᴴ A. -/\nnoncomputable def zuppardoTraceNorm {m n R : Type*} [Fintype m] [Fintype n] [RCLike R]\n    (A : Matrix m n R) : ℝ :=\n  RCLike.re (CFC.sqrt (Aᴴ * A)).trace\n\n/-- Negativity of a two-qubit density matrix. -/\nnoncomputable def zuppardoNegativity (ρ : ZuppardoTwoQubitMatrix) : ℝ :=\n  (zuppardoTraceNorm (zuppardoPartialTranspose ρ) - 1) / 2\n\n/-- Every unit input has the claimed global upper bound and a basis that attains it. -/\ndef wishpool_target_prop : Prop :=\n  ∀ ψ : ZuppardoQubitPair → ℂ, (∑ i, Complex.normSq (ψ i)) = 1 →\n    (∀ U ∈ unitaryGroup ZuppardoQubitPair ℂ,\n      zuppardoNegativity (zuppardoMeasured U (zuppardoPureDensity ψ)) ≤\n        zuppardoNegativity (zuppardoPureDensity ψ) / 2 + 1 / 4) ∧\n    (∃ U ∈ unitaryGroup ZuppardoQubitPair ℂ,\n      zuppardoNegativity (zuppardoMeasured U (zuppardoPureDensity ψ)) =\n        zuppardoNegativity (zuppardoPureDensity ψ) / 2 + 1 / 4)\n",
+    "state": "preparing",
+    "target_digest": "bfd5d2a7a6a4034ef6652b2e4cca9befdedff9c1d18cfaf0ff77753cf271da6b"
+  },
+  "target_id": "proposition"
+}

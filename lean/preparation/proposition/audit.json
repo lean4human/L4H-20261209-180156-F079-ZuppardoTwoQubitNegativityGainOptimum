@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both endpoints of the Schmidt parameter interval in Eq. (26) give allowed unit vectors.",
+      "clause": "pure-input",
+      "conclusion": "Both the universal bound and existence of an attaining basis apply to each normalized pure input.",
+      "definitions": "Fin 2 × Fin 2 indexes the two-qubit product basis. The norm is expressed by the sum of squared moduli.",
+      "dependencies": "Complex.normSq gives the squared modulus, and the two finite factors give the four joint coordinates.",
+      "hypotheses": "The sum of squared complex moduli equals one exactly when the input vector is a unit vector.",
+      "nonvacuity": "The coordinate vector supported at (0,0) with value one gives an admissible input.",
+      "quantifiers": "Every vector of four complex amplitudes is quantified, with the normalization premise governing both conjuncts.",
+      "scope_and_credit": "Section I.E calculates in Schmidt coordinates. The frozen target quantifies over the pure inputs in product coordinates.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Product and maximally entangled inputs use the same rank-one density construction.",
+      "clause": "rank-one-projectors",
+      "conclusion": "The input density and all four projectors act on the same joint two-qubit space.",
+      "definitions": "The pure density matrix is ψψ† and each projector is the conjugate outer product u_j u_j†.",
+      "dependencies": "Matrix.vecMulVec and pointwise star give the conjugate outer products, with the matrix columns serving as basis vectors.",
+      "hypotheses": "Unit norm gives trace one for the pure density. Unitarity gives orthonormality of the basis columns.",
+      "nonvacuity": "The coordinate basis produces four pairwise orthogonal rank-one projectors with sum equal to the identity.",
+      "quantifiers": "Each input determines a pure density matrix, and each column of any admissible unitary determines a projector.",
+      "scope_and_credit": "The paper uses the rank-one projectors in Eq. (1) and the pure-input form in Theorem 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A vanishing overlap contributes a zero summand. A basis vector input gives back its own density matrix.",
+      "clause": "unread-measurement",
+      "conclusion": "The Lean sum is Eq. (1) specialized to two qubits, and its result is the output density matrix.",
+      "definitions": "The j-th diagonal entry of UᴴρU is the scalar u_j†ρu_j, whose product with P_j is P_jρP_j.",
+      "dependencies": "The diagonal entries of UᴴρU supply the weights and the column outer products supply the projectors.",
+      "hypotheses": "Normalization and orthonormality make the Born weights sum to one, giving the weighted average over all outcomes.",
+      "nonvacuity": "Measuring the coordinate state at (0,0) in the coordinate basis gives a concrete admissible example.",
+      "quantifiers": "The measurement sum runs through all four outcomes, indexed by Fin 2 × Fin 2 in Lean.",
+      "scope_and_credit": "Eq. (1) defines the complete joint rank-one measurement used by the question in Section I.E.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source normalization gives zero for a product state and one half for a maximally entangled two-qubit pure state.",
+      "clause": "negativity",
+      "conclusion": "The trace norm after partial transpose, minus one and divided by two, is the formula before Eq. (10).",
+      "definitions": "Partial transpose swaps the second row and column components. The trace norm is the trace of the positive square root of AᴴA.",
+      "dependencies": "CFC.sqrt on AᴴA represents the positive square root. RCLike.re extracts the real trace.",
+      "hypotheses": "The input outer product and the weighted projective sum both give trace-one density matrices.",
+      "nonvacuity": "The coordinate product projector is fixed by partial transpose and has trace norm one, giving negativity zero.",
+      "quantifiers": "The same real-valued negativity is evaluated for the input and the output for every admissible basis.",
+      "scope_and_credit": "The paper writes Γ. Choosing the other factor changes its partial transpose by a full transpose, which preserves the trace norm.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The asserted bound is one quarter at product inputs and one half at maximally entangled inputs.",
+      "clause": "global-upper-bound",
+      "conclusion": "Adding the input negativity to Eq. (33) gives N(ρ)/2 + 1/4. The output negativity is bounded above by this value.",
+      "definitions": "Square unitary columns constitute an ordered orthonormal basis of the full joint space.",
+      "dependencies": "The quantities in the inequality use the same five matrix and negativity definitions paired with the manuscript.",
+      "hypotheses": "The norm premise applies to the input and membership in unitaryGroup allows all global orthonormal bases.",
+      "nonvacuity": "The coordinate basis is in the unitary group along with all other ordered global orthonormal bases.",
+      "quantifiers": "The first conjunct quantifies over every global unitary for each fixed normalized pure input.",
+      "scope_and_credit": "The paper optimizes over Eq. (28), then gives numerical evidence that the result applies to all measurement bases.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The family (28) realizes the candidate value. At maximal entanglement a basis containing the input attains equality.",
+      "clause": "attainment",
+      "conclusion": "The second conjunct gives equality for an admissible basis at the value bounded by the first conjunct.",
+      "definitions": "The witness is a full unitary whose columns specify the same rank-one measurement as in the bound.",
+      "dependencies": "The equality uses the same measurement, negativity and real constants as the upper bound.",
+      "hypotheses": "The witness belongs to the unitary group under the same two-qubit dimension and normalization premises.",
+      "nonvacuity": "The source evaluates actual bases in Eq. (28), and any unit input admits an orthonormal extension.",
+      "quantifiers": "The existence quantifier is inside the universal input quantifier, allowing the attaining basis to depend on the input.",
+      "scope_and_credit": "The frozen proposition retains attainment explicitly alongside the global bound asked about in Section I.E.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The claimed gain is one quarter for a product input and zero for a maximally entangled input.",
+      "clause": "gain-value",
+      "conclusion": "Subtracting N(ρ) from N(ρ)/2 + 1/4 yields 1/4 − N(ρ)/2, precisely the gain in Eq. (33).",
+      "definitions": "Gain is output negativity minus input negativity, as in Eq. (2) for the negativity measure.",
+      "dependencies": "The comparison uses the two Lean conjuncts and translation of real inequalities and equalities by a fixed constant.",
+      "hypotheses": "The input is a normalized pure two-qubit state and stays fixed while the measurement basis varies.",
+      "nonvacuity": "The existence conjunct yields an attaining basis and the first conjunct bounds all other gains at that same value.",
+      "quantifiers": "For each fixed input, subtracting its constant negativity commutes with maximizing over the bases.",
+      "scope_and_credit": "Eq. (33) states the gain, while the frozen proposition expresses the equivalent optimum in final negativity.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "da359b7c0ee7972755d2c8c95499b60a72035bb52942a99d12548d934c65d968",
+  "repository": "lean4human/L4H-20261209-180156-F079-ZuppardoTwoQubitNegativityGainOptimum",
+  "reviewer_operation": "site-review-LRvEyWOy6L7MjzB9N1jAiWBoTj7pD2i61ngrYbQRQlU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The manuscript fixes the complete Section I.E question for all unit two-qubit pure inputs. Eq. (1) and the formula before Eq. (10) fix the measurement and negativity. Eq. (33) translates to the common final-negativity value in both Lean conjuncts. The manuscript explicitly requires an upper bound for every basis and attainment for each given input, and the frozen target includes both. The paper derives the candidate in the family (28) and gives numerical evidence for the all-bases extension. The fixed TrureTuring proof covers both clauses of that extension.",
+  "source_digest": "4205174ef9998a3b813994a4ebc1e7a5529076d666062e945300ae9dc8546db7",
+  "target_id": "proposition"
+}
