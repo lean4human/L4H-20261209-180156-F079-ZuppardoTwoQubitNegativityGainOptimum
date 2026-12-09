@@ -24,6 +24,30 @@
           "value": "该公式刻画了对每个两量子比特纯态实施非选择性全局投影测量时可获得的最大纠缠增益。"
         }
       },
+      "review": {
+        "boundary_cases": "The unit-vector premise includes the product and maximally entangled endpoints, whose input negativities are zero and one half.",
+        "correspondence": {
+          "conclusion": "For each input the universal conjunct bounds output negativity and the existential conjunct realizes the same bound. The gain follows by subtracting input negativity.",
+          "correspondence": "Unitary columns give orthonormal bases, the diagonal of UᴴρU gives the Born weights, and the partial transpose and trace norm implement the source negativity.",
+          "definitions": "Eq. (1) defines the unread measurement by a projection sum. The formula before Eq. (10) defines negativity via the partial-transpose trace norm. The Lean definitions implement these on the product index type.",
+          "hypotheses": "The input is a normalized pure two-qubit state and the measurement is a complete rank-one projective measurement in a joint orthonormal basis.",
+          "reviewer": "site-review-LRvEyWOy6L7MjzB9N1jAiWBoTj7pD2i61ngrYbQRQlU",
+          "scope": "The proposition concerns global optimality for pure two-qubit inputs. The separate mixed-state gain and higher-dimensional maximally entangled basis questions have different domains.",
+          "source_statement": "Section I.E on page 5 of arXiv:1806.05465v1 gives Eq. (33) and asks whether the value derived for the basis family (28) is globally optimal. Section IV reiterates the numerical evidence."
+        },
+        "dependencies": "The target imports Mathlib for matrix order and square roots and for the unitary group. The candidate proof applies the fixed TrureTuring result to the matching definitions.",
+        "domains": "The matrices and vectors are over the complex numbers, with product indices Fin 2 × Fin 2 giving four joint coordinates.",
+        "evidence": {
+          "audit_sha256": "bf155a85ee1d4653fb760189dd652a82b3e1344dbf197d927e912acea5a0400b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "da359b7c0ee7972755d2c8c95499b60a72035bb52942a99d12548d934c65d968"
+        },
+        "nonvacuity": "The coordinate unit vector at (0,0) and the identity matrix are an admissible input and measurement. Optimal attainment is its own proof obligation for each input.",
+        "preparer": "site-publication-745a37cf149242ead6dbf8f66ef0fabbb803be8e",
+        "reviewer": "site-review-LRvEyWOy6L7MjzB9N1jAiWBoTj7pD2i61ngrYbQRQlU",
+        "source_sha256": "4205174ef9998a3b813994a4ebc1e7a5529076d666062e945300ae9dc8546db7",
+        "target_digest": "bfd5d2a7a6a4034ef6652b2e4cca9befdedff9c1d18cfaf0ff77753cf271da6b"
+      },
       "source": {
         "authors": [
           "Margherita Zuppardo",
@@ -38,7 +62,7 @@
         "revision": "745a37cf149242ead6dbf8f66ef0fabbb803be8e",
         "sha256": "4205174ef9998a3b813994a4ebc1e7a5529076d666062e945300ae9dc8546db7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bfd5d2a7a6a4034ef6652b2e4cca9befdedff9c1d18cfaf0ff77753cf271da6b"
     }
   }
