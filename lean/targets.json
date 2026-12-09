@@ -9,5 +9,37 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-180156-F079-ZuppardoTwoQubitNegativityGainOptimum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\psi$ be a unit vector in $\\mathbb{C}^2\\otimes\\mathbb{C}^2$ and let $\\rho=\\psi\\psi^\\dagger$. For any orthonormal basis $B=(u_j)_{j=0}^3$ of this space, put $P_j=u_j u_j^\\dagger$. The non-selective projective measurement in $B$ gives the state\n$$\nD_B(\\rho)=\\sum_{j=0}^3 P_j\\rho P_j.\n$$\nFor a density matrix $\\sigma$, write $N(\\sigma)=(\\|\\sigma^{\\Gamma_2}\\|_1-1)/2$, where $\\Gamma_2$ is partial transpose on the second qubit and $\\|\\cdot\\|_1$ is the trace norm.\n\nDoes every such $\\psi$ satisfy\n$$\n\\max_B N(D_B(\\rho))=\\frac{N(\\rho)}{2}+\\frac14\\,?\n$$\nThe maximum is over all orthonormal bases of the joint space. The assertion requires an upper bound for every basis and equality for at least one basis for each input. Equivalently, the largest attainable gain $N(D_B(\\rho))-N(\\rho)$ is $\\frac14-\\frac{N(\\rho)}{2}$, the value in Eq. (33).",
+          "title": "Global optimality of two-qubit negativity gain under non-selective measurement",
+          "value": "The formula quantifies the greatest entanglement gain an unread global projective measurement can produce on each pure two-qubit input."
+        },
+        "zh": {
+          "statement": "设 $\\psi$ 为 $\\mathbb{C}^2\\otimes\\mathbb{C}^2$ 中的单位向量，令 $\\rho=\\psi\\psi^\\dagger$。对该空间的任意标准正交基 $B=(u_j)_{j=0}^3$，令 $P_j=u_j u_j^\\dagger$。在基 $B$ 下进行非选择性投影测量，所得状态为\n$$\nD_B(\\rho)=\\sum_{j=0}^3 P_j\\rho P_j.\n$$\n对密度矩阵 $\\sigma$，记其负性为 $N(\\sigma)=(\\|\\sigma^{\\Gamma_2}\\|_1-1)/2$，其中 $\\Gamma_2$ 表示对第二个量子比特取部分转置，$\\|\\cdot\\|_1$ 为迹范数。\n\n是否对每个这样的 $\\psi$ 都有\n$$\n\\max_B N(D_B(\\rho))=\\frac{N(\\rho)}{2}+\\frac14\\,?\n$$\n极大值在联合空间的所有标准正交基上取。命题要求对每个基成立该上界，并且对每个输入态至少存在一个基能达到上界。等价地，可达到的最大增益 $N(D_B(\\rho))-N(\\rho)$ 为式 (33) 的 $\\frac14-\\frac{N(\\rho)}{2}$。",
+          "title": "两量子比特非选择性测量的负性增益全局最优性",
+          "value": "该公式刻画了对每个两量子比特纯态实施非选择性全局投影测量时可获得的最大纠缠增益。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Margherita Zuppardo",
+          "Ray Ganardi",
+          "Marek Miller",
+          "Somshubhro Bandyopadhyay",
+          "Tomasz Paterek"
+        ],
+        "locator": "arXiv:1806.05465v1, Section I.E, “Two qubits”, printed and PDF p. 5. Eq. (33) gives the candidate gain for the bases in Eq. (28). The paragraph beginning “Finally, we address the issue whether results just presented are globally optimal” asks about arbitrary measurement bases.",
+        "path": "README.md",
+        "prior_credit": "The authors derived Eq. (33) within the basis family (28) and reported numerical evidence for global optimality. The fixed TrureTuring declaration D5.S3.Quantum.Entanglement.NonselectiveNegativityGainOptimum.result proves the upper bound and its attainment for every pure two-qubit input.",
+        "revision": "745a37cf149242ead6dbf8f66ef0fabbb803be8e",
+        "sha256": "4205174ef9998a3b813994a4ebc1e7a5529076d666062e945300ae9dc8546db7"
+      },
+      "state": "preparing",
+      "target_digest": "bfd5d2a7a6a4034ef6652b2e4cca9befdedff9c1d18cfaf0ff77753cf271da6b"
+    }
+  }
 }
