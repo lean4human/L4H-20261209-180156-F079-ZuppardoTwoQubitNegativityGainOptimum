@@ -24,6 +24,30 @@
           "value": "该公式刻画了对每个两量子比特纯态实施非选择性全局投影测量时可获得的最大纠缠增益。"
         }
       },
+      "review": {
+        "boundary_cases": "The universally quantified unit inputs include product and maximally entangled states. Their optimal outputs are one quarter and one half, respectively.",
+        "correspondence": {
+          "conclusion": "Every basis gives final negativity at most N(input)/2 + 1/4. For each input there is a basis giving equality. Subtracting the fixed input negativity yields the gain in Eq. (33).",
+          "correspondence": "The pair of Fin 2 indices records the two tensor factors. Normalized amplitudes give the pure density matrix, unitary columns give the projectors, and the two conjuncts express the attained maximum.",
+          "definitions": "Equation (1) gives the projective channel with all outcomes retained. For a density matrix, negativity is obtained by subtracting one from the trace norm of the partial transpose and dividing by two, as stated immediately before Eq. (10).",
+          "hypotheses": "The input is a unit vector in the complex tensor product of two qubits. The four measurement vectors form an orthonormal basis of that entire tensor product.",
+          "reviewer": "site-review-8i5-moo4cNiCBj9O47eWSbRgCnGkXh7G6ijwqDcQVdI",
+          "scope": "The paper obtains Eq. (33) within family (28) and checks the proposed global bound numerically. The separate TrureTuring result proves the bound over the full unitary group and its attainment.",
+          "source_statement": "Section I.E of arXiv:1806.05465v1 asks on page 5 whether the gain in Eq. (33), attained in the basis family (28), is optimal over all measurement bases."
+        },
+        "dependencies": "Target.lean imports Mathlib matrix order and unitary groups. The separate proof candidate imports the fixed TrureTuring theorem for the bound and equality.",
+        "domains": "The initial vector is in the complex four-dimensional joint space, the density matrices are indexed by pairs of basis labels, and negativity takes real values.",
+        "evidence": {
+          "audit_sha256": "5faf0307b3fdee0f618263f68c259c7a74f20f523cf6d347f60b29f6faf6cc49",
+          "owner_pull_request": 2,
+          "proposal_sha256": "9aca8776003ab0355753bb338473695ede2ff8d99f46e227b91b6feb8fa4dcc3"
+        },
+        "nonvacuity": "The computational basis provides both a normalized input vector and an admissible measurement. For a Bell input, a basis containing it attains the zero-gain endpoint.",
+        "preparer": "site-publication-421fee765cf628afcf987e49abec96c546408d2a",
+        "reviewer": "site-review-8i5-moo4cNiCBj9O47eWSbRgCnGkXh7G6ijwqDcQVdI",
+        "source_sha256": "923e289ddaafea83dc2e51a4f3b18d510060f863c7c599f9619966a85809c5ec",
+        "target_digest": "7d151b7e058162da7393dd1efe91a6070fbab838f058e37c79fe9910469cd292"
+      },
       "source": {
         "authors": [
           "Margherita Zuppardo",
@@ -38,7 +62,7 @@
         "revision": "421fee765cf628afcf987e49abec96c546408d2a",
         "sha256": "923e289ddaafea83dc2e51a4f3b18d510060f863c7c599f9619966a85809c5ec"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7d151b7e058162da7393dd1efe91a6070fbab838f058e37c79fe9910469cd292"
     }
   }
