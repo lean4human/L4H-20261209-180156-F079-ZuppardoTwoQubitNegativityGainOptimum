@@ -23,7 +23,8 @@ def zuppardoPartialTranspose (ρ : ZuppardoTwoQubitMatrix) : ZuppardoTwoQubitMat
   fun p q => ρ (p.1, q.2) (q.1, p.2)
 
 /-- The trace norm, given by the trace of the positive square root of Aᴴ A. -/
-noncomputable def zuppardoTraceNorm {m n R : Type*} [Fintype m] [Fintype n] [RCLike R]
+noncomputable def zuppardoTraceNorm {m n R : Type*} [Fintype m] [Fintype n] [DecidableEq n]
+    [RCLike R]
     (A : Matrix m n R) : ℝ :=
   RCLike.re (CFC.sqrt (Aᴴ * A)).trace
 
