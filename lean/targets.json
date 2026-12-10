@@ -35,11 +35,11 @@
         "locator": "arXiv:1806.05465v1, Section I.E, “Two qubits”, printed and PDF p. 5. Eq. (33) gives the candidate gain for the bases in Eq. (28). The paragraph beginning “Finally, we address the issue whether results just presented are globally optimal” asks about arbitrary measurement bases.",
         "path": "README.md",
         "prior_credit": "The authors derived Eq. (33) within the basis family (28) and reported numerical evidence for global optimality. The fixed TrureTuring declaration D5.S3.Quantum.Entanglement.NonselectiveNegativityGainOptimum.result proves the upper bound and its attainment for every pure two-qubit input.",
-        "revision": "745a37cf149242ead6dbf8f66ef0fabbb803be8e",
-        "sha256": "4205174ef9998a3b813994a4ebc1e7a5529076d666062e945300ae9dc8546db7"
+        "revision": "421fee765cf628afcf987e49abec96c546408d2a",
+        "sha256": "923e289ddaafea83dc2e51a4f3b18d510060f863c7c599f9619966a85809c5ec"
       },
       "state": "preparing",
-      "target_digest": "bfd5d2a7a6a4034ef6652b2e4cca9befdedff9c1d18cfaf0ff77753cf271da6b"
+      "target_digest": "7d151b7e058162da7393dd1efe91a6070fbab838f058e37c79fe9910469cd292"
     }
   }
 }
