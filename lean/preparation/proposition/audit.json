@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A coordinate may vanish. The domain includes product inputs and maximally entangled inputs.",
+      "clause": "unit-input",
+      "conclusion": "Both the bound and the equality witness are required for each amplitude function satisfying this normalization.",
+      "definitions": "Fin 2 × Fin 2 indexes the two-qubit product basis, with one coordinate for each pair of local basis labels.",
+      "dependencies": "The target uses Fin 2, the finite product index, and Mathlib Complex.normSq for the squared modulus.",
+      "hypotheses": "The sum of the four squared complex moduli is exactly one, which is the unit-vector hypothesis in the paper and both statements.",
+      "nonvacuity": "The amplitude function supported at (0,0) with value one has squared norm one.",
+      "quantifiers": "The outer universal quantifier runs over all complex amplitude functions on the four product indices.",
+      "scope_and_credit": "The Schmidt form in Eq. (26) is the paper’s representation of a pure input. The frozen target uses its arbitrary coordinates.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If some amplitudes are zero, their corresponding rows and columns vanish and the matrix still has trace one.",
+      "clause": "pure-density",
+      "conclusion": "The same pure density matrix supplies the input negativity and the input to every candidate measurement.",
+      "definitions": "The matrix vecMulVec ψ (star ψ) has entry ψ(p) times the complex conjugate of ψ(q), the entry of ψψ†.",
+      "dependencies": "The formula uses Matrix.vecMulVec and the pointwise complex conjugation given by star on the amplitude function.",
+      "hypotheses": "The normalized vector makes this outer product positive semidefinite, rank one, and of trace one.",
+      "nonvacuity": "A vector on one basis coordinate gives the corresponding rank-one projection, a valid pure density matrix.",
+      "quantifiers": "The density matrix is determined by each quantified input vector after fixing its four amplitudes.",
+      "scope_and_credit": "Theorem 2 and Section I.E use this pure-state density convention throughout the two-qubit analysis.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The domain includes product bases and Bell bases, including bases that contain the input vector.",
+      "clause": "measurement-basis",
+      "conclusion": "Every such basis gives a unitary with those columns, and every permitted unitary therefore supplies a basis for the maximum.",
+      "definitions": "A four by four unitary has four orthonormal columns u_j. The outer product u_j u_j† gives the rank-one basis projector P_j.",
+      "dependencies": "Mathlib unitaryGroup on Fin 2 × Fin 2 over ℂ expresses orthonormality and completeness of these columns.",
+      "hypotheses": "The four spanning basis vectors are orthonormal on the joint two-qubit space. They may be entangled.",
+      "nonvacuity": "The identity matrix gives the computational basis and witnesses that the unitary group is nonempty.",
+      "quantifiers": "The bound quantifies over every unitary U. The attainment clause existentially quantifies over the same group.",
+      "scope_and_credit": "The closing paragraph of Section I.E asks about all possible measurement bases after deriving the candidate using family (28).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If a column is orthogonal to the input, its term has zero weight. A basis containing the input leaves its pure state fixed.",
+      "clause": "measurement-output",
+      "conclusion": "The resulting sum is the non-selective post-measurement state of Eq. (1). The weights are the outcome probabilities.",
+      "definitions": "For the j-th column u_j, the diagonal entry (U†ρU)_{jj} equals u_j†ρu_j. Its multiple of u_j u_j† is P_jρP_j.",
+      "dependencies": "The sum uses Matrix multiplication, conjugate transpose, the scalar action on matrices, and the column outer product.",
+      "hypotheses": "The four projectors resolve the identity and the input is a density matrix, so the channel preserves positivity and trace one.",
+      "nonvacuity": "Measuring the computational-basis input at (0,0) in the computational basis gives weight one at that outcome.",
+      "quantifiers": "For each allowed U and fixed input, the sum includes all four columns, each counted once.",
+      "scope_and_credit": "Equation (1) defines the unread measurement, and the pure-input formula in Theorem 2 gives the same weights.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A product pure state has negativity zero. A maximally entangled two-qubit pure state has negativity one half.",
+      "clause": "negativity",
+      "conclusion": "Subtracting one from the trace norm of the partially transposed density and dividing by two gives the paper’s negativity.",
+      "definitions": "The entry ρ((p₁,q₂),(q₁,p₂)) transposes the second factor. The trace norm is the real trace of the positive square root of A†A.",
+      "dependencies": "Mathlib matrix continuous functional calculus provides the square root. DecidableEq for the column index supplies the matrix instance on A†A.",
+      "hypotheses": "The density matrices have trace one before and after measurement, giving the constant one in the negativity formula.",
+      "nonvacuity": "The functional is evaluated on valid density matrices, including the computational-basis input and its measured output.",
+      "quantifiers": "The same real-valued functional is applied to the pure input and to the output of every allowed measurement.",
+      "scope_and_credit": "Section I.C, immediately before Eq. (10), specifies the trace-norm convention. The freeze makes the transposed factor explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At input negativity zero the upper bound is one quarter. At input negativity one half it is one half.",
+      "clause": "upper-bound",
+      "conclusion": "The Lean relation is ≤ and caps the output. It is equivalent to a gain of at most one quarter minus half the input negativity.",
+      "definitions": "The left side is the negativity of the measured density, and the right side is one half of its input negativity plus one quarter.",
+      "dependencies": "The comparison takes place in ℝ. All definitions used by the frozen target come from the target and its stated Mathlib imports.",
+      "hypotheses": "The input satisfies the shared squared-norm equality. The measurement satisfies the shared unitary membership condition.",
+      "nonvacuity": "Valid inputs and unitary bases exist, including the computational input and identity matrix.",
+      "quantifiers": "For every unit input, and then for every U in the joint unitary group, the output obeys the inequality.",
+      "scope_and_credit": "The authors gave numerical evidence for this bound beyond family (28). TrureTuring result supplies the universal direction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At input negativity one half, a basis containing the input gives equality with zero gain. Product inputs require output one quarter.",
+      "clause": "attainment",
+      "conclusion": "Equality ensures that the upper bound is achieved. The universal bound and equality together encode the maximum.",
+      "definitions": "The witness acts by the same projective channel used in the universal bound and is evaluated with the same negativity.",
+      "dependencies": "The target expresses the maximum with an existential equality and a universal bound over the same Mathlib unitary group.",
+      "hypotheses": "The witness is a unitary matrix, so its columns specify an admissible measurement for the fixed input.",
+      "nonvacuity": "At the Bell input a basis containing it supplies an admissible witness. The equality requirement also applies to every other unit input.",
+      "quantifiers": "For every normalized ψ there is at least one U in the same unitary group. The U may depend on ψ.",
+      "scope_and_credit": "The paper optimizes within family (28). The fixed TrureTuring result gives a witness for every pure input, including endpoints.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The formula permits a one-quarter gain for a product input and gives zero maximal gain for a maximally entangled input.",
+      "clause": "gain",
+      "conclusion": "Subtracting the initial negativity from N(input)/2 + 1/4 gives the gain 1/4 − N(input)/2 in Eq. (33).",
+      "definitions": "The gain is final negativity less the initial negativity, the quantity plotted in Fig. 3 and written as Nf − Ni in Section I.E.",
+      "dependencies": "Translation of real order and equality gives the stated equivalence between the two presentations of the objective.",
+      "hypotheses": "The universal output bound and the equality witness have the same fixed input negativity, so both may be translated by it.",
+      "nonvacuity": "Subtracting a fixed real number preserves the attaining basis guaranteed by the output equality.",
+      "quantifiers": "For each fixed unit input the subtraction is the same for all measurements, and the maximum ranges over that fixed input’s bases.",
+      "scope_and_credit": "Equation (33) states the gain within family (28). The frozen proposition expresses its global form using output negativity.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9aca8776003ab0355753bb338473695ede2ff8d99f46e227b91b6feb8fa4dcc3",
+  "repository": "lean4human/L4H-20261209-180156-F079-ZuppardoTwoQubitNegativityGainOptimum",
+  "reviewer_operation": "site-review-8i5-moo4cNiCBj9O47eWSbRgCnGkXh7G6ijwqDcQVdI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The English and Chinese frozen statements give the same normalized two-qubit input, rank-one projectors on the joint basis, all-outcomes measurement, partial-transpose trace norm, upper bound, and attaining basis. These obligations cover Eq. (1), the definition before Eq. (10), and the full global optimality paragraph for Eq. (33) of arXiv:1806.05465v1. Subtracting the input negativity explains the gain formula in both languages. The paper gives the basis-family optimum and numerical evidence, and the fixed TrureTuring declaration gives the global proof.",
+  "source_digest": "923e289ddaafea83dc2e51a4f3b18d510060f863c7c599f9619966a85809c5ec",
+  "target_id": "proposition"
+}
