@@ -2,14 +2,14 @@
 import Target
 import D5.S3.Quantum.Entanglement.NonselectiveNegativityGainOptimum
 
-open D5.S3.Quantum.Entanglement.NonselectiveNegativityGainOptimum (claim measured result)
-open D5.S3.Quantum.PureState.PureStateHandshake (rankOneDensity)
-open D5.S3.QuantumBounds.NegativityReductionInclusionRefutation (negativity)
-open D5.S3.Quantum.Dynamics.KickedIsingNegativityRefutation (partialTranspose)
-open D5.S3.Quantum.Foundation.FiniteTraceDistance (traceNorm)
-
 theorem wishpool_solution : wishpool_target_prop := by
-  simpa only [wishpool_target_prop, claim, zuppardoPureDensity, rankOneDensity,
-    zuppardoMeasured, measured, zuppardoNegativity, negativity, zuppardoTraceNorm, traceNorm,
-    zuppardoPartialTranspose, partialTranspose,
-    D5.S3.Quantum.Entanglement.AbsolutePPT.Bipartite.partialTranspose] using result
+  simpa only [wishpool_target_prop,
+    D5.S3.Quantum.Entanglement.NonselectiveNegativityGainOptimum.claim,
+    zuppardoPureDensity, D5.S3.Quantum.PureState.PureStateHandshake.rankOneDensity,
+    zuppardoMeasured, D5.S3.Quantum.Entanglement.NonselectiveNegativityGainOptimum.measured,
+    zuppardoNegativity, D5.S3.QuantumBounds.NegativityReductionInclusionRefutation.negativity,
+    zuppardoTraceNorm, D5.S3.Quantum.Foundation.FiniteTraceDistance.traceNorm,
+    zuppardoPartialTranspose,
+    D5.S3.Quantum.Dynamics.KickedIsingNegativityRefutation.partialTranspose,
+    D5.S3.Quantum.Entanglement.AbsolutePPT.Bipartite.partialTranspose] using
+    D5.S3.Quantum.Entanglement.NonselectiveNegativityGainOptimum.result
